@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "etl-validator"
+version = "0.1.0"
+description = "A lightweight CLI tool for validating source and target ETL datasets."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "pavaus", email = "228828259+pavaus@users.noreply.github.com" }]
+dependencies = [
+  "pandas",
+  "pyarrow",
+  "typer",
+  "rich",
+]
+
+[project.scripts]
+etl-validator = "etl_validator.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+

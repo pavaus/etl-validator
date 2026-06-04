@@ -1,0 +1,7 @@
+order_id,customer,amount,status
+1001,Ada,120.50,loaded
+1002,Ben,130.00,loaded
+1003,Cleo,,loaded
+1005,Eli,99.00,loaded
+1005,Eli,99.00,loaded
+
