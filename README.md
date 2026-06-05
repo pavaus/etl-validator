@@ -35,6 +35,8 @@ This project is positioned as a portfolio project for practical data engineering
 
 ## Getting Started
 
+Create a local environment and install the project in editable mode. The `requirements.txt` file includes the package itself, so the `etl-validator` console command is available after installation.
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
@@ -74,6 +76,8 @@ PYTHONPATH=src python -m etl_validator.cli compare \
 
 ## Sample Output
 
+The sample command prints a Rich table in the terminal. The same run also writes `reports/validation_report.json` when `--out` is provided.
+
 ```text
 ETL Validation Summary
 Source Row Count              5
@@ -85,8 +89,40 @@ Missing Columns In Target     ["region"]
 Extra Columns In Target       ["status"]
 Duplicate Row Count Source    1
 Duplicate Row Count Target    1
+Null Count By Column Source   {"order_id": 0, "customer": 0, "amount": 1, "region": 2}
+Null Count By Column Target   {"order_id": 0, "customer": 0, "amount": 1, "status": 0}
 Keys Missing In Target        [1004]
 Keys Missing In Source        [1005]
+```
+
+Example JSON report:
+
+```json
+{
+  "source_row_count": 5,
+  "target_row_count": 5,
+  "row_count_difference": 0,
+  "source_column_count": 4,
+  "target_column_count": 4,
+  "missing_columns_in_target": ["region"],
+  "extra_columns_in_target": ["status"],
+  "duplicate_row_count_source": 1,
+  "duplicate_row_count_target": 1,
+  "null_count_by_column_source": {
+    "order_id": 0,
+    "customer": 0,
+    "amount": 1,
+    "region": 2
+  },
+  "null_count_by_column_target": {
+    "order_id": 0,
+    "customer": 0,
+    "amount": 1,
+    "status": 0
+  },
+  "keys_missing_in_target": [1004],
+  "keys_missing_in_source": [1005]
+}
 ```
 
 ## Project Structure
